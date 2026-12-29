@@ -70,6 +70,10 @@ The menu is in English by default. Choose **Русский** in the top-right co
 - If a website changes its layout, a rule may stop working. Restore the element and select it again.
 - Extensions don't work on Chrome's own pages or in the Chrome Web Store.
 
+## License
+
+Spotless is open source under the [MIT License](LICENSE). Use, change, share and sell it freely, just keep the copyright notice.
+
 ---
 
 <sub>Spotless is an independent project. It is not affiliated with YouTube or Google.</sub>
