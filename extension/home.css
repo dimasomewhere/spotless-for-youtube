@@ -1,0 +1,140 @@
+html[data-cc-home] :is(ytd-app #guide,ytd-app #guide-button,ytd-app ytd-mini-guide-renderer,ytd-app #mini-guide,ytd-app #guide-spacer) {
+  display:none !important;
+}
+html[data-cc-home] ytd-app {
+  --ytd-guide-width:0px !important;
+  --ytd-mini-guide-width:0px !important;
+}
+html[data-cc-home] ytd-app :is(ytd-page-manager#page-manager,ytd-browse[page-subtype="home"],ytd-two-column-browse-results-renderer,#primary.ytd-two-column-browse-results-renderer),
+html[data-cc-home] ytd-rich-grid-renderer[data-cc-feed] {
+  margin-inline:0 !important; padding-inline:0 !important; width:100% !important;
+  max-width:none !important; min-width:0 !important; box-sizing:border-box !important;
+}
+html[data-cc-home] [data-cc-feed] {
+  --ytd-rich-grid-items-per-row:4 !important;
+  --ytd-rich-grid-posts-per-row:4 !important;
+  --ytd-rich-grid-item-margin:16px !important;
+}
+html[data-cc-home] [data-cc-feed] > #contents {
+  display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  align-items:start !important; gap:28px 16px !important; padding-inline:24px !important;
+  width:100% !important; max-width:none !important; box-sizing:border-box !important;
+  margin-inline:0 !important;
+}
+html[data-cc-home] [data-cc-feed] > #contents > ytd-rich-grid-row,
+html[data-cc-home] [data-cc-feed] > #contents > ytd-rich-grid-row > #contents {display:contents !important}
+html[data-cc-home] [data-cc-feed] > #contents > ytd-rich-item-renderer,
+html[data-cc-home] [data-cc-feed] > #contents > ytd-rich-grid-row > #contents > ytd-rich-item-renderer {
+  width:100% !important; min-width:0 !important; max-width:none !important; margin:0 !important;
+  box-sizing:border-box !important; grid-column:auto !important;
+}
+html[data-cc-home] [data-cc-feed] > #contents > :not(ytd-rich-item-renderer,ytd-rich-grid-row),
+html[data-cc-home] [data-cc-feed] > #contents > ytd-rich-grid-row > #contents > :not(ytd-rich-item-renderer) {
+  grid-column:1/-1 !important;
+}
+html[data-cc-home] [data-cc-feed] > #contents::before,
+html[data-cc-home] [data-cc-feed] > #contents::after {content:none !important}
+#cc-home-navigation {
+  position:absolute !important; box-sizing:border-box; display:grid !important;
+  visibility:visible; pointer-events:auto; isolation:isolate;
+  grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:12px;
+  margin:0; padding:0; height:36px; z-index:1000; flex:none;
+}
+#cc-home-navigation a {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-width:0; border-radius:18px; text-decoration:none; white-space:nowrap;
+  font:500 14px/20px Roboto,Arial,sans-serif;
+  color:var(--yt-spec-text-primary,#161616); background:var(--yt-spec-badge-chip-background,rgba(128,128,128,.16));
+}
+html[dark] #cc-home-navigation a{color:var(--yt-spec-text-primary,#f1f1f1)}
+#cc-home-navigation a:hover{background:var(--yt-spec-button-chip-background-hover,rgba(128,128,128,.32))}
+#cc-home-navigation a:focus-visible{outline:2px solid #3ea6ff;outline-offset:2px}
+#cc-home-navigation svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:850px){
+  html[data-cc-home] [data-cc-feed] > #contents{padding-inline:12px !important;column-gap:10px !important}
+  #cc-home-navigation{gap:6px}
+  #cc-home-navigation a{font-size:12px;gap:4px}
+}
+@media(max-width:560px){
+  #cc-home-navigation svg{display:none}
+  #cc-home-navigation a{font-size:11px}
+}
+
+/* Hide the whole topic rail, including its fixed-position spacer. */
+html[data-cc-no-topics] ytd-browse[page-subtype="home"] {
+  --ytd-feed-filter-chip-bar-renderer-height:0px !important;
+  --ytd-rich-grid-chips-bar-height:0px !important;
+}
+html[data-cc-no-topics] ytd-browse[page-subtype="home"] :is(
+  ytd-feed-filter-chip-bar-renderer,
+  ytd-rich-grid-renderer > #header:has(ytd-feed-filter-chip-bar-renderer),
+  ytd-rich-grid-renderer > #header:has(yt-chip-cloud-renderer),
+  ytd-rich-grid-renderer > #header:has(yt-chip-cloud-view-model),
+  ytd-rich-grid-renderer > #chips-wrapper,
+  ytd-rich-grid-renderer > #chips
+) {
+  display:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  height:0 !important;
+  min-height:0 !important;
+}
+html[data-cc-no-topics] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer {
+  --ytd-rich-grid-header-height:0px !important;
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+html[data-cc-no-topics] ytd-browse[page-subtype="home"] ytd-rich-grid-renderer > #contents {
+  margin-top:0 !important;
+  padding-top:16px !important;
+}
+html[data-cc-reflow],html[data-cc-reflow] body {overflow-anchor:none !important}
+
+ytd-rich-item-renderer :is(h3,.ytLockupMetadataViewModelTextContainer,.yt-lockup-metadata-view-model__text-container,.yt-lockup-metadata-view-model-wiz__text-container,#meta):has([data-cc-home-title]){
+  min-width:0 !important;max-width:100% !important;
+}
+ytd-rich-item-renderer h3:has([data-cc-home-title]){
+  display:block !important;overflow:hidden !important;height:22px !important;
+  min-height:0 !important;margin-bottom:4px !important;-webkit-line-clamp:unset !important;
+}
+ytd-rich-item-renderer [data-cc-home-title]{
+  display:block !important;box-sizing:border-box !important;overflow:hidden !important;
+  width:100% !important;min-width:0 !important;max-width:100% !important;
+  height:22px !important;min-height:0 !important;max-height:22px !important;
+  white-space:nowrap !important;font-size:0 !important;line-height:22px !important;
+  -webkit-line-clamp:unset !important;
+}
+ytd-rich-item-renderer [data-cc-home-title] > * {display:none !important}
+ytd-rich-item-renderer [data-cc-home-title]::before{
+  content:attr(data-cc-home-title) !important;display:block !important;
+  font-size:16px !important;line-height:22px !important;font-weight:600;
+  width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+ytd-rich-item-renderer [data-cc-home-title]{
+  max-width:min(100%,var(--cc-line-width,100%)) !important;
+  overflow:clip !important;
+  contain:paint !important;
+}
+ytd-rich-item-renderer [data-cc-home-title][data-cc-pan]::before{
+  width:max-content;min-width:100%;overflow:visible;text-overflow:clip;
+  animation:cc-title-pan var(--cc-time,0s) linear .3s infinite alternate;
+}
+@keyframes cc-title-pan{
+  0%,6%{transform:translateX(0)}
+  92%,100%{transform:translateX(var(--cc-shift,0px))}
+}
+
+
+
+/* When the topic rail is removed, keep quick links above the masthead backdrop. */
+html[data-cc-no-topics] #cc-home-navigation {
+  position:fixed !important; right:auto !important; bottom:auto !important;
+  margin:0 !important; padding:0 !important; border:0 !important;
+  background:transparent !important; overflow:visible !important;
+  z-index:2147483645 !important; opacity:1 !important; visibility:visible !important;
+}
+#cc-home-navigation::backdrop {background:transparent;pointer-events:none}
+html[data-cc-no-topics]:has(ytd-masthead input[aria-expanded="true"]:focus,dialog[open]) #cc-home-navigation {
+  display:none !important;
+}
+

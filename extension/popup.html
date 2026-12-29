@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Spotless</title>
+<link rel="stylesheet" href="popup.css"></head><body>
+<header><img src="48.png" width="32" height="32" alt=""><b>Spotless</b><span>1.8.0</span>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option></select></header>
+<main>
+<div id="site"></div>
+<button id="pick" disabled><svg viewBox="0 0 24 24"><path d="M4 10V5a1 1 0 0 1 1-1h5M14 4h5a1 1 0 0 1 1 1v5M4 14v5a1 1 0 0 0 1 1h5M11 11l10 4-4.3 1.7L15 21z"/></svg><span data-msg="pick">Select elements</span></button>
+<div id="youtube" hidden>
+<h2>YouTube</h2>
+<label><span data-msg="home"></span><input type="checkbox" role="switch" id="home"></label>
+<div id="homeLinks" hidden>
+<label><input type="checkbox" value="history"><span data-msg="history"></span></label>
+<label><input type="checkbox" value="later"><span data-msg="later"></span></label>
+<label><input type="checkbox" value="subs"><span data-msg="subs"></span></label>
+</div>
+<label><span data-msg="topics"></span><input type="checkbox" role="switch" id="topics"></label>
+<label><span data-msg="oneLine"></span><input type="checkbox" id="homeTitles" role="switch"></label>
+<label><span data-msg="shorts"></span><input type="checkbox" role="switch" id="shorts"></label>
+<small data-msg="shortsHint"></small>
+<label><span data-msg="large"></span><input type="checkbox" role="switch" id="large"></label>
+</div>
+<section><strong id="count" data-msg="count"></strong><button hidden id="reset" data-msg="reset"></button></section>
+<ul></ul>
+<small id="hint" data-msg="hint"></small>
+</main><script src="language.js"></script><script src="popup.js"></script></body></html>

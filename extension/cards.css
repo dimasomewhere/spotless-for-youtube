@@ -1,0 +1,122 @@
+/* Only the watch-page recommendations marked by cards.js. */
+[data-cc-video] {
+  width:100% !important; min-width:0 !important; max-width:100% !important;
+  box-sizing:border-box !important; margin-block:0 20px !important;
+  height:auto !important; max-height:none !important;
+}
+[data-cc-video] :is(#dismissible,.yt-lockup-view-model__content,.yt-lockup-view-model-wiz__content,.ytLockupViewModelContent,.yt-lockup-view-model,.yt-lockup-view-model-wiz,.ytLockupViewModelHost),
+[data-cc-video] {
+  flex-direction:column !important; align-items:stretch !important; gap:0 !important;
+  grid-template-columns:minmax(0,1fr) !important;
+}
+/* One aspect-ratio box per cover. Neutralize nested padding-based ratios. */
+[data-cc-video] :is(ytd-thumbnail,.yt-lockup-view-model__content-image,.yt-lockup-view-model-wiz__content-image,.ytLockupViewModelContentImage,yt-thumbnail-view-model) {
+  display:block !important; position:relative !important; inset:auto !important;
+  width:100% !important; max-width:100% !important; min-width:0 !important;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  box-sizing:border-box !important; padding:0 !important; aspect-ratio:16/9 !important;
+  flex:none !important; margin:0 !important; border-radius:14px !important; overflow:hidden !important;
+}
+[data-cc-video] :is(.yt-lockup-view-model__content-image,.yt-lockup-view-model-wiz__content-image,.ytLockupViewModelContentImage) yt-thumbnail-view-model,
+[data-cc-video] :is(ytd-thumbnail,yt-thumbnail-view-model) :is(a#thumbnail,yt-image,yt-img-shadow,.ytThumbnailViewModelImage,.yt-thumbnail-view-model__image,.yt-thumbnail-view-model-wiz__image,.yt-core-image-wrapper) {
+  display:block !important; position:absolute !important; inset:0 !important;
+  box-sizing:border-box !important; width:100% !important; height:100% !important;
+  max-width:100% !important; max-height:100% !important; min-width:0 !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important; transform:none !important; aspect-ratio:auto !important;
+}
+[data-cc-video] :is(ytd-thumbnail,yt-thumbnail-view-model,.ytLockupViewModelContentImage,.yt-lockup-view-model__content-image,.yt-lockup-view-model-wiz__content-image) img:not([class*="avatar"],[class*="badge"],[class*="icon"],[class*="Avatar"],[class*="Badge"],[class*="Icon"]) {
+  display:block !important; position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important; max-width:100% !important; max-height:100% !important;
+  min-width:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important;
+  object-fit:contain !important; object-position:center !important; transform:none !important; scale:none !important;
+}
+[data-cc-video] [data-cc-title]:not(:hover){text-overflow:ellipsis !important}
+[data-cc-video] :is(#details,.yt-lockup-view-model__metadata,.yt-lockup-view-model-wiz__metadata,.ytLockupViewModelMetadata,yt-lockup-metadata-view-model) {
+  min-width:0 !important; max-width:100% !important; box-sizing:border-box !important;
+  height:auto !important; flex:auto !important; margin:0 !important;
+}
+[data-cc-video] :is(#details,yt-lockup-metadata-view-model) {
+  width:100% !important; padding:8px 4px 0 !important;
+}
+[data-cc-video] :is(.yt-lockup-metadata-view-model__text-container,.yt-lockup-metadata-view-model-wiz__text-container,.ytLockupMetadataViewModelTextContainer,.metadata,#meta,h3) {
+  min-width:0 !important; max-width:100% !important; overflow:hidden !important;
+}
+[data-cc-video] h3 {margin:0 0 4px !important;max-height:none !important}
+[data-cc-video] [data-cc-title] {
+  display:block !important; width:100% !important; min-width:0 !important;
+  max-width:100% !important; box-sizing:border-box !important; height:auto !important; max-height:none !important;
+  white-space:nowrap !important; overflow:hidden !important; text-overflow:clip !important;
+  -webkit-line-clamp:unset !important; font-size:17px !important; line-height:23px !important;
+  font-weight:600 !important; scroll-behavior:auto !important;
+}
+[data-cc-video] [data-cc-title] * {
+  white-space:nowrap !important; overflow:visible !important; text-overflow:clip !important;
+  display:inline !important; -webkit-line-clamp:unset !important; font:inherit !important;
+}
+[data-cc-video] :is(#channel-name,#metadata-line,.yt-content-metadata-view-model__metadata-text,.yt-content-metadata-view-model-wiz__metadata-text,.ytContentMetadataViewModelMetadataText) {
+  font-size:14px !important; line-height:19px !important;
+}
+
+
+/* Paint the full label independently of YouTube's own clamped spans. */
+[data-cc-video] [data-cc-title]:not([data-cc-title=""]) {
+  font-size:0 !important; height:23px !important; line-height:23px !important;
+  padding:0 !important; text-indent:0 !important;
+}
+[data-cc-video] [data-cc-title]:not([data-cc-title=""]) > * {display:none !important}
+[data-cc-video] [data-cc-title]:not([data-cc-title=""])::before {
+  content:attr(data-cc-title) !important; display:block !important;
+  font-size:17px !important; line-height:23px !important;
+  white-space:nowrap !important; width:100% !important;
+  overflow:hidden !important; text-overflow:ellipsis !important;
+}
+[data-cc-video] [data-cc-title]:not([data-cc-title=""]):hover::before {
+  width:max-content !important; min-width:100% !important;
+  overflow:visible !important; text-overflow:clip !important;
+}
+
+[data-cc-columns] {
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:start !important; column-gap:12px !important; row-gap:0 !important;
+  min-width:0 !important; box-sizing:border-box !important;
+}
+[data-cc-columns]::before,[data-cc-columns]::after {content:none !important}
+[data-cc-columns] > :not([data-cc-tile]) {grid-column:1/-1 !important}
+[data-cc-columns] > [data-cc-tile] {
+  grid-column:auto !important; width:100% !important; min-width:0 !important;
+  max-width:100% !important; margin:0 0 16px !important; box-sizing:border-box !important;
+}
+[data-cc-columns] [data-cc-video] :is(#details,yt-lockup-metadata-view-model) {padding:6px 0 0 !important}
+[data-cc-columns] [data-cc-title]:not([data-cc-title=""])::before {
+  font-size:14px !important; line-height:20px !important;
+}
+[data-cc-columns] [data-cc-title]:not([data-cc-title=""]) {
+  height:20px !important;line-height:20px !important;
+}
+[data-cc-columns] [data-cc-video] :is(#channel-name,#metadata-line,.yt-content-metadata-view-model__metadata-text,.yt-content-metadata-view-model-wiz__metadata-text,.ytContentMetadataViewModelMetadataText) {
+  font-size:12px !important;line-height:17px !important;
+}
+[data-cc-columns] [data-cc-video] :is(ytd-thumbnail,.yt-lockup-view-model__content-image,.yt-lockup-view-model-wiz__content-image,.ytLockupViewModelContentImage,yt-thumbnail-view-model){
+  border-radius:10px !important;
+}
+
+
+[data-cc-video] [data-cc-original-meta],
+[data-cc-video] :is(.ytLockupMetadataViewModelAvatar,.yt-lockup-metadata-view-model__avatar,.yt-lockup-metadata-view-model-wiz__avatar) {
+  display:none !important;
+}
+[data-cc-video] .cc-video-info {
+  display:flex !important; flex-flow:row nowrap !important; gap:4px;
+  align-items:baseline; margin:0; width:100%; min-width:0; max-width:100%;
+  height:17px; overflow:hidden; white-space:nowrap; box-sizing:border-box;
+  font:400 12px/17px Roboto,Arial,sans-serif;
+  color:var(--yt-spec-text-secondary,#aaa);
+}
+[data-cc-video] .cc-video-info > * {
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:inherit;
+  text-decoration:none; font:inherit; flex:0 0 auto; min-width:0;
+}
+[data-cc-video] .cc-video-info > :first-child {flex:0 1 auto;min-width:24px}
+[data-cc-video] .cc-video-info > :last-child {flex-shrink:.15}
+[data-cc-video] .cc-video-info a:hover {color:var(--yt-spec-text-primary,#fff);text-decoration:underline}
+[data-cc-video] h3:has([data-cc-title]){margin-bottom:2px !important}

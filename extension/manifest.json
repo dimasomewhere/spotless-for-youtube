@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Spotless",
+  "version": "1.8.0",
+  "description": "Hide page elements, collapse empty space and customize YouTube layouts. English and Russian interfaces.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Spotless"
+  },
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "css": [
+        "layout.css"
+      ],
+      "js": [
+        "language.js",
+        "page.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "css": [
+        "cards.css",
+        "home.css"
+      ],
+      "js": [
+        "cards.js",
+        "home.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
