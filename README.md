@@ -4,7 +4,7 @@
 
 <p align="center"><b>Hide any button or block you don't like. Fit more videos on the screen.</b></p>
 
-<p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a></p>
+<p align="center"><a href="https://github.com/dimasomewhere/spotless-for-youtube/releases/latest"><b>Download</b></a> &nbsp;·&nbsp; <b>English</b> &nbsp;·&nbsp; <a href="README.ru.md">Русский</a></p>
 
 Spotless is a Chrome extension that removes the clutter from YouTube and uses the free space for more videos.
 
@@ -36,9 +36,9 @@ Hiding elements works on other websites too.
 
 ## Install
 
-1. Click **Code → Download ZIP** on this page and unpack the archive to a permanent folder.
+1. Download the ZIP from the [latest release](https://github.com/dimasomewhere/spotless-for-youtube/releases/latest) and unpack it to a permanent folder.
 2. Open `chrome://extensions/` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension` folder.
+3. Click **Load unpacked** and choose the `Spotless` folder.
 4. Refresh the tabs that are already open.
 
 To update, replace the files in the same folder, click the reload arrow on the Spotless card and refresh your tabs.

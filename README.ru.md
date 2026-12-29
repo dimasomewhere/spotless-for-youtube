@@ -4,7 +4,7 @@
 
 <p align="center"><b>Скрывает любую кнопку или блок, которые вам не нравятся. На экран помещается больше видео.</b></p>
 
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Русский</b></p>
+<p align="center"><a href="https://github.com/dimasomewhere/spotless-for-youtube/releases/latest"><b>Скачать</b></a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <b>Русский</b></p>
 
 Spotless — расширение для Chrome. Оно убирает с YouTube всё лишнее и отдаёт свободное место под видео.
 
@@ -36,9 +36,9 @@ Spotless — расширение для Chrome. Оно убирает с YouTub
 
 ## Установка
 
-1. Нажмите **Code → Download ZIP** на этой странице и распакуйте архив в постоянную папку.
+1. Скачайте ZIP из [последнего релиза](https://github.com/dimasomewhere/spotless-for-youtube/releases/latest) и распакуйте его в постоянную папку.
 2. Откройте `chrome://extensions/` и включите **Режим разработчика**.
-3. Нажмите **Загрузить распакованное расширение** и выберите папку `extension`.
+3. Нажмите **Загрузить распакованное расширение** и выберите папку `Spotless`.
 4. Обновите уже открытые вкладки.
 
 Чтобы обновить расширение, замените файлы в той же папке, нажмите круглую стрелку на карточке Spotless и обновите вкладки.
