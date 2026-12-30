@@ -1,5 +1,6 @@
 const ccLanguage=(()=>{
   const strings={
+  "channels":["Wide channel pages","Широкие страницы каналов"],
   "home": [
     "4-column home feed",
     "Главная в 4 столбца"
@@ -167,3 +168,4 @@ const ccLanguage=(()=>{
     }
   };
 })();
+

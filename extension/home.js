@@ -55,8 +55,10 @@ function searchFrame(){
   const form=rect(search);
   const host=search?.closest("yt-searchbox,ytd-searchbox,ytd-masthead")||search;
   const input=host?.querySelector('input[name="search_query"],input#search,input[role="combobox"],input[type="search"],input');
-  let edge=null;
-  for(let el=input||search;el;el=el.parentElement){
+  const border=search?.closest(".ytSearchboxComponentInputBox")||host?.querySelector(".ytSearchboxComponentInputBox");
+  const frameBounds=rect(border);
+  let edge=frameBounds?.width>80?frameBounds:null;
+  for(let el=input||search;el&&!edge;el=el.parentElement){
     const bounds=rect(el);
     if(bounds.width>80&&bounds.height>=26&&bounds.height<=60){
       const style=getComputedStyle(el);
@@ -153,7 +155,7 @@ function sync(){
   bar=document.querySelector("ytd-masthead #search-icon-legacy,yt-searchbox .ytSearchboxComponentSearchButton,yt-searchbox button[type=submit],ytd-searchbox #search-icon-legacy");
   chips=feed?.querySelector("ytd-feed-filter-chip-bar-renderer #chips-wrapper")||feed?.querySelector("ytd-feed-filter-chip-bar-renderer");
   resize.disconnect();
-  for(const el of [search,search?.parentElement,search?.querySelector("input"),bar,chips,feed?.parentElement])if(el)resize.observe(el);
+  for(const el of [search,search?.parentElement,search?.closest(".ytSearchboxComponentInputBox"),search?.querySelector("input"),bar,chips,feed?.parentElement])if(el)resize.observe(el);
   position();
 }
 function request(){if(!frame)frame=requestAnimationFrame(sync)}
@@ -196,3 +198,4 @@ ccLanguage.listen(()=>{
 });
 document.addEventListener("DOMContentLoaded",request,{once:true});
 })();
+

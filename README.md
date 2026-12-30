@@ -18,13 +18,18 @@ Spotless is a Chrome extension that removes the clutter from YouTube and uses th
 
 <img src="docs/images/before-after-watch-en.jpg" alt="YouTube watch page: 5 recommendations on screen before, 10 after" width="100%">
 
-<sub>1920 × 1080 window. "Before" is the standard YouTube layout with the same videos placed in it for a fair comparison. Shorts are blurred on purpose.</sub>
+### Channel page
+
+<img src="docs/images/before-after-channel-en.jpg" alt="YouTube channel page before and after: the banner includes the channel details, videos are larger" width="100%">
+
+<sub>1920 × 1080 window. "Before" is the standard YouTube layout. On the home and watch pages it shows the same videos for a fair comparison, and Shorts are blurred on purpose. The channel trailer stays by default. You can hide it with <b>Select elements</b>, as in the picture.</sub>
 
 ## Features
 
 - **Hide anything.** Click a button, icon, card or a whole block, and it is gone. The empty space collapses.
 - **4-column home feed.** No side menu. History, Watch later and Subscriptions move under the search box.
 - **Two-column recommendations.** Twice as many videos next to the player.
+- **Wide channel pages.** The banner includes the channel details, tabs become buttons, and videos fill four columns.
 - **No Shorts.** They disappear from the home page, search, subscriptions and channels.
 - **No topic bar.** The row of filters above the feed is hidden.
 - **Single-line titles.** Hover over a card to read a long title in full.

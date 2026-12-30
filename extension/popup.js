@@ -62,6 +62,12 @@ $("#pick").onclick=async()=>{
       try{await chrome.storage.local.set({oneLineHome:oneLine.checked})}
       catch{oneLine.checked=!oneLine.checked;hint("failed")}
     };
+    const channels=$("#channels");
+    channels.checked=!!(await chrome.storage.local.get("channelLayout")).channelLayout;
+    channels.onchange=async()=>{
+      try{await chrome.storage.local.set({channelLayout:channels.checked})}
+      catch{channels.checked=!channels.checked;hint("failed")}
+    };
     const topics=$("#topics");
     topics.checked=!!(await chrome.storage.local.get("hideHomeTopics")).hideHomeTopics;
     topics.onchange=async()=>{
@@ -104,3 +110,4 @@ $("#pick").onclick=async()=>{
   await chrome.tabs.sendMessage(tab.id,"ping");
   $("#pick").disabled=false;
 })().catch(unavailable);
+
